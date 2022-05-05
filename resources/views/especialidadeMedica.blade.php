@@ -33,7 +33,7 @@
 <div id="content">
 
 <div class="container ">
-
+<h3>Especialidades Medicas</h3>
 <table class="table" style="margin-top: 3vh;">
   <thead>
     <tr>

@@ -15,13 +15,14 @@ class CreateConsultasTable extends Migration
     {
         Schema::create('consultas', function (Blueprint $table) {
             $table->id();
-            $table->string('consulta');
             $table->string('Resultados')->nullable();
             $table->unsignedBigInteger('registro_clinico__utente_id');
             $table->foreign('registro_clinico__utente_id')->references('id')->on('registro_clinico__utentes')->onDelete('cascade')->onUpdate('cascade');
 
-            $table->unsignedBigInteger('permissao_medica_id');
-            $table->foreign('permissao_medica_id')->references('id')->on('permissao_medicas')->onDelete('cascade')->onUpdate('cascade');
+            $table->unsignedBigInteger('especialidade_id');
+            $table->foreign('especialidade_id')->references('id')->on('especialidades')->onDelete('cascade')->onUpdate('cascade');
+
+            $table->integer('permissao_medica_id')->references('id')->on('permissao_medicas')->nullable();
             $table->timestamps();
         });
     }

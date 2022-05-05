@@ -69,6 +69,32 @@ class Controller_Utilizador_Consulta extends Controller
         return redirect()->route('raiz');
     }
 
+
+    public function Especificar_especialidade(){
+
+        $utilizador= \App\User::all();
+        $especialidade= \App\Especialidade::all();
+        return view('Especificar_especialidade',compact('utilizador','especialidade'));
+    }
+
+    public function especificar(Request $request){
+
+        $data=$request->all();
+        if(isset($data['user_id'])){
+
+       
+        $utilizador= \App\User::find($data['user_id']);
+        $utilizador->especialidade_id = $data['especialidade_id'];
+        $utilizador->update($data);
+        return redirect()->route('especialidade');
+    }else{
+       
+        return redirect()->route('especialidade');
+    }
+
+
+    }
+
     /**
      * Store a newly created resource in storage.
      *

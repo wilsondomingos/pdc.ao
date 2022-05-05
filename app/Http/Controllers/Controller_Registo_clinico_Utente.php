@@ -81,6 +81,7 @@ class Controller_Registo_clinico_Utente extends Controller
     public function editar_RCU($id)
     {
         $RCU= \App\Registro_clinico_Utente::find($id);
+        
         return view('Update_RCU',compact('RCU'));
         
     }

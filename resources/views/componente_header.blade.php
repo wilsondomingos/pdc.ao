@@ -40,7 +40,7 @@
       <ul>
       @guest
         @else
-      @if ((Auth::user()->controlo_acesso_id == 1))
+      @if ((Auth::user()))
       <li><a href="{{('/especialidade')}}">Especialidades Medica</a></li>
       @endif
       @endguest
@@ -50,8 +50,21 @@
       <li><a href="{{('/marcar_consulta')}}">Marcar Consulta</a></li>
       @endif
       @endguest
-        <li><a href="tarefa1.html">Consultar</a></li>
+
+      @guest
+        @else
+      @if ((Auth::user()))
+        <li><a href="{{('/Minhas_Consultas')}}">Consultas</a></li>
+        @endif
+      @endguest
+
+      @guest
+        @else
+      @if ((Auth::user()))
         <li><a href="tarefa2.html">Actualizar</a></li>
+        @endif
+      @endguest
+
         @guest
         @else
       @if ((Auth::user()->controlo_acesso_id == 1))
@@ -65,12 +78,40 @@
 		<li><a href="{{('/pessoal_clinico')}}">Registar Pessoal clinico </a></li>
     @endif
     @endguest
-
+    @guest
+        @else
+      @if ((Auth::user()))
 		<li><a href="tarefa5.html">Actualizar registo de pessoal clinico</a></li>
-		<li><a href="tarefa6.html">Especificar as especialidade  </a></li>
+    @endif
+      @endguest
+
+    @guest
+        @else
+    @if ((Auth::user()->controlo_acesso_id == 3))
+		<li><a href="{{('/Especificar_especialidade')}}">Especificar as especialidade  </a></li>
+    @endif
+    @endguest
+
+
+    @guest
+        @else
+      @if ((Auth::user()))
 		<li><a href="tarefa7.html">horario de atendimento para o pessoal clinico</a></li>
+    @endif
+      @endguest
+    @guest
+        @else
+      @if ((Auth::user()))
 		<li><a href="tarefa8.html">Gerir marcação de consultas/exames </a></li>
+    @endif
+      @endguest
+    @guest
+        @else
+      @if ((Auth::user()))
 		<li><a href="tarefa9.html">Consultar RCU</a></li>
+    @endif
+      @endguest
+
     @if ((Auth::user()))
 		<li><a href="{{('/Actualizar_registo_clinico')}}">Actualizar RCU</a></li>
     @endif

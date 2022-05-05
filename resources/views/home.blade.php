@@ -27,22 +27,17 @@
  @endcomponent
 
 <!--main-container-part-->
-<div id="content">
+<div id="content" style="background-image: url(/hospital.jpg); background-size: cover;">
 <!--breadcrumbs-->
   <div id="content-header">
-    <div id="breadcrumb"> <a href="{{('/')}}" title="Go to Home" class="tip-bottom"><i class="icon-home"></i> Home</a></div>
+
   </div>
 <!--End-breadcrumbs-->
 
 <!--Action boxes-->
   <div class="container-fluid">
     <div class="quick-actions_homepage">
-      <ul class="quick-actions">
-        <li class="bg_lb"> <a href="{{('/')}}"> <i class="icon-dashboard"></i>Home</a> </li>
-        <li class="bg_lo span3"> <a href="form-common.html"> <i class="icon-th-list"></i> Forms</a> </li>
-        <li class="bg_lr"> <a href="error404.html"> <i class="icon-info-sign"></i> Error</a> </li>
-
-      </ul>
+    
     </div>
        <!--  </div> -->
       </div>

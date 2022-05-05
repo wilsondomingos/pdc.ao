@@ -122,27 +122,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="control-group">
-                    <div class="controls">
-                        <div class="main_input_box">
-                          
-
-                        <div class="form-group row">
-                            <label for="numero" class="col-md-4 col-form-label text-md-right">Número</label>
-
-                            <div class="col-md-6">
-                                <input id="numero" type="text" class="form-control @error('numero') is-invalid @enderror" name="numero" value="{{ old('numero') }}" required autocomplete="numero">
-
-                                @error('numero')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-                </div>
+               
                 <div class="control-group">
                     <div class="controls">
                         <div class="main_input_box">
