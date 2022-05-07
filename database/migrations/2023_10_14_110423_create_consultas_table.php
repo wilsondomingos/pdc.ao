@@ -16,6 +16,8 @@ class CreateConsultasTable extends Migration
         Schema::create('consultas', function (Blueprint $table) {
             $table->id();
             $table->string('Resultados')->nullable();
+            $table->string('Parecer_medico')->nullable();
+            $table->date('data_marcacao')->nullable();
             $table->unsignedBigInteger('registro_clinico__utente_id');
             $table->foreign('registro_clinico__utente_id')->references('id')->on('registro_clinico__utentes')->onDelete('cascade')->onUpdate('cascade');
 

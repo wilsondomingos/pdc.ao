@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Consulta;
 use \DB;
 use Auth;
+
 class Controller_consulta extends Controller
 {
     /**
@@ -24,14 +25,22 @@ class Controller_consulta extends Controller
        // dd($data);
         if(!isset($data['registro_clinico__utente_id']))
         {
-           
+            flash('Os teus dados não têm registo clinico')->error();
+            return redirect()->route('marcarconsulta');
+        }
+        if($data['especialidade_id']==4){
+            flash('Você não tem permissão medica para marcar esse exame,vai ao menu permissão medica')->error();
             return redirect()->route('marcarconsulta');
         }
             Consulta::create([
                 'registro_clinico__utente_id' => $data['registro_clinico__utente_id'],
                 'especialidade_id' => $data['especialidade_id'],
+                'data_marcacao' => $data['data_macacao'],
+
+                
                   
             ]);
+            flash('Marcação feita, aguarde o aprovação do medico')->success();
             return redirect()->route('marcarconsulta');
      
       

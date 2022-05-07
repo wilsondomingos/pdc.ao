@@ -29,6 +29,9 @@
 <!--main-container-part-->
 <div id="content">
 <div class="container" >
+
+
+
 <form style="margin-top: 5vh; margin-left: 3vw;" action="{{asset('marcar')}}" method="POST" enctype="multipart/form-data"  >
   @csrf
   <h2>Marcar Consulta</h2>
@@ -73,7 +76,11 @@
 
 
 <h5>Meu Registo Clinico</h3>
-  
+  <div class="container">
+    @include('flash::message')
+
+
+</div>
 <hr>
 <table class="table" style="margin-top: 3vh;">
   <thead>
@@ -111,7 +118,6 @@
 
 
 </div>
-     
 
       <select type="text" name="user_id" class="form-control" >
         @guest
@@ -124,9 +130,7 @@
        @endforeach
        @endguest
     </select>
-    </div>
-    <div class="col">
-     
+
     <select type="text" name="especialidade_id" class="form-control" >
         @guest
         @else
@@ -136,9 +140,20 @@
        @endforeach
        @endguest
     </select>
+    
+    <input type="date" name="data_macacao" id="" placeholder="Data de Marcação">
+
+
+    <div class="row">
+    <div class="col">
+     
+    </div>
+    <div class="col">
+      
+    </div>
   </div>
 
-  <div class="col-12">
+  
   
   <button type="submit" class="btn btn-lg btn-primary" >Marcar</button>
 </form>

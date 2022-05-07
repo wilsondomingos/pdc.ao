@@ -43,6 +43,7 @@
       <th scope="col">Grupo Sanguineo</th>
       <th scope="col">Alegico</th>
       <th scope="col">Consulta</th>
+      <th scope="col">Data</th>
       <th scope="col">Médico</th>
    
     </tr>
@@ -58,7 +59,8 @@
       <td>{{$consu->G_sangueneo}}</td>
       <td>{{$consu->alergico}}</td>
       <td>{{$consu->Tipo}}</td>
-
+      <td>{{$consu->data_marcacao}}</td>
+      
       @foreach($Medico as $medico)
       @if($medico->especialidade_id==$consu->especialidade_id)
       <td>{{$medico->name}}</td>
