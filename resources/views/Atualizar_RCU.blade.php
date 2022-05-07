@@ -56,7 +56,7 @@
       <td>{{$rcu->G_sangueneo}}</td>
       <td>{{$rcu->alergico}}</td>
      
-      <td><a href="{{asset("storage/{$rcu->boletin_vacina}")}}" class="mt-3 ml-5" target="_blank" style="align-items: center;font-size:14px">Boletin de Vacina</a></td>
+      <td><a type="button" class="btn btn-sm btn-outline-secondary" href="/download/{{$rcu->id}}">Download</a></td>
      
 
 

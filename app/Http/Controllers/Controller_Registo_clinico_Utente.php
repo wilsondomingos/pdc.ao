@@ -47,16 +47,14 @@ class Controller_Registo_clinico_Utente extends Controller
            
           }
           if(request()->file('boletin')){
-            $path=$request->file('boletin')->store('imagens','public');
-            //dd( $path);
-            $imagem['boletin'] = Storage::disk('public')->url($path, "imagens");
+            $path = $request->file('boletin')->store('imagens','public');
         }
 
           Registro_clinico_Utente::create([
             'genero' => $data['genero'],
             'G_sangueneo' => $data['sanguineo'],
             'alergico' => $data['Alergico'],
-            'boletin_vacina' => $imagem['boletin'],
+            'boletin_vacina' =>  $path,
             'user_id'=> $data['user_id'],
             
             
@@ -85,6 +83,17 @@ class Controller_Registo_clinico_Utente extends Controller
         return view('Update_RCU',compact('RCU'));
         
     }
+
+
+
+    public function download($id) {
+      $RCU= \App\Registro_clinico_Utente::find($id);
+      if (isset($RCU)) {
+          $path =  Storage::disk('public')->getDriver()->getAdapter()->applyPathPrefix($RCU->boletin_vacina);
+          return response()->download($path);
+      }
+      return redirect()->route('Actualizar_RCU');
+  }
 
     /**
      * Show the form for editing the specified resource.
