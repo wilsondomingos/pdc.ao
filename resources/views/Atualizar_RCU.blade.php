@@ -42,6 +42,7 @@
       <th scope="col">Grupo Sanguineo</th>
       <th scope="col">Alergico</th>
       <th scope="col">Boletin de Vacina</th>
+      <th scope="col">Permissão Médica</th>
       <th scope="col">Acção</th>
     </tr>
   </thead>
@@ -58,7 +59,7 @@
      
       <td><a type="button" class="btn btn-sm btn-outline-secondary" href="/download/{{$rcu->id}}">Download</a></td>
      
-
+      <td><a type="button" class="btn btn-sm btn-outline-secondary" href="/permissao_medica/{{$rcu->id}}">Download</a></td>
 
       <td><a class="btn btn-success" href="editar_RCU/{{$rcu->id}}">Editar</a></td>
       

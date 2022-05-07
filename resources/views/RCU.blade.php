@@ -45,33 +45,38 @@
     </select>
     </div>
     <div class="col">
-      <label for="genero">Género</label>
-      <input type="text" class="form-control" name="genero" placeholder="Genero">
+      <label for="genero">* Género</label>
+      <input type="text" class="form-control" name="genero" placeholder="Genero" required>
     </div>
     <div class="col">
-      <label for="sangueneo">Grupo Sanguineo</label>
-      <input type="text" class="form-control" name="sanguineo" placeholder="Grupo Sanguineo">
+      <label for="sangueneo">* Grupo Sanguineo</label>
+      <input type="text" class="form-control" name="sanguineo" placeholder="Grupo Sanguineo" required>
     </div>
   </div>
 
   <div class="col-12">
     <div class="col-sm-10">
       <div class="form-check">
-        <label for="alegico">É Alergico ?</label>
-        <input class="form-check-input" type="radio" name="Alergico" id="gridRadios1" value="1" checked>
+        <label for="alegico">* É Alergico ?</label>
+        <input class="form-check-input" type="radio" name="Alergico" id="gridRadios1" value="1" checked required>
         <label class="form-check-label" for="gridRadios1">
           Sim
         </label>
       </div>
       <div class="form-check">
-        <input class="form-check-input" type="radio" name="Alergico" id="gridRadios2" value="0">
+        <input class="form-check-input" type="radio" name="Alergico" id="gridRadios2" value="0" required>
         <label class="form-check-label" for="gridRadios2">
          Não
         </label>
       </div>
       <div class="custom-file">
-        <input type="file" class="custom-file-input" id="customFileLangHTML" name="boletin">
-        <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">Boletin Importar</label>
+        <input type="file" class="custom-file-input" id="customFileLangHTML" name="boletin" required>
+        <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">* Boletin Importar</label>
+      </div>
+
+      <div class="custom-file">
+        <input type="file" class="custom-file-input" id="customFileLangHTML" name="permissao_medica" >
+        <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">Permissão Médica</label>
       </div>
   </div>
   <button type="submit" class="btn btn-lg btn-primary" >Criar</button>

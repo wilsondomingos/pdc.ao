@@ -27,6 +27,8 @@ Route::get('Actualizar_registo_clinico','Controller_Registo_clinico_Utente@Actua
 Route::post('registo_CU','Controller_Registo_clinico_Utente@store')->Middleware('auth');
 Route::get('editar_RCU/{id}','Controller_Registo_clinico_Utente@editar_RCU')->Middleware('auth');
 Route::get('/download/{id}', 'Controller_Registo_clinico_Utente@download');
+Route::get('/permissao_medica/{id}', 'Controller_Registo_clinico_Utente@permissao_medica');
+
 
 Route::post('/update_RCU/{id}','Controller_Registo_clinico_Utente@update_RCU')->Middleware('auth');
 Route::get('marcar_consulta','Controller_Especilidade_Medica@marcar_consulta')->name('marcarconsulta')->Middleware('auth');

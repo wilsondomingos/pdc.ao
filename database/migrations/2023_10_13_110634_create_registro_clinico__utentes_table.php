@@ -20,6 +20,7 @@ class CreateRegistroClinicoUtentesTable extends Migration
             $table->string('G_sangueneo');
             $table->string('alergico');
             $table->string('boletin_vacina');
+            $table->string('Permissao_medica')->nullable();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();

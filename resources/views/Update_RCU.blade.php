@@ -73,6 +73,11 @@
         <input type="file" class="custom-file-input" id="customFileLangHTML" name="boletin" value="{{$RCU->boletin_vacina}}">
         <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">Boletin Importar</label>
       </div>
+
+      <div class="custom-file">
+        <input type="file" class="custom-file-input" id="customFileLangHTML" name="permissao_medica" value="{{$RCU->Permissao_medica}}">
+        <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">Permissão Médica</label>
+      </div>
   </div>
   <button type="submit" class="btn btn-lg btn-primary" >Actualizar</button>
 </form>

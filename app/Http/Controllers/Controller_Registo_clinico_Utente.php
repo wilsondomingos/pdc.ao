@@ -49,6 +49,11 @@ class Controller_Registo_clinico_Utente extends Controller
           if(request()->file('boletin')){
             $path = $request->file('boletin')->store('imagens','public');
         }
+        $path1=null;
+        if(request()->file('permissao_medica')){
+          $path1 = $request->file('permissao_medica')->store('imagens','public');
+      }
+     // $path2=$path1;
 
           Registro_clinico_Utente::create([
             'genero' => $data['genero'],
@@ -56,6 +61,7 @@ class Controller_Registo_clinico_Utente extends Controller
             'alergico' => $data['Alergico'],
             'boletin_vacina' =>  $path,
             'user_id'=> $data['user_id'],
+            'Permissao_medica'=>$path1,
             
             
         ]);
@@ -95,6 +101,18 @@ class Controller_Registo_clinico_Utente extends Controller
       return redirect()->route('Actualizar_RCU');
   }
 
+  public function permissao_medica($id) {
+    $RCU= \App\Registro_clinico_Utente::find($id);
+    if (isset($RCU)) {
+        $path =  Storage::disk('public')->getDriver()->getAdapter()->applyPathPrefix($RCU->Permissao_medica);
+        return response()->download($path);
+    }
+    return redirect()->route('Actualizar_RCU');
+}
+
+
+
+  
     /**
      * Show the form for editing the specified resource.
      *
@@ -127,15 +145,18 @@ class Controller_Registo_clinico_Utente extends Controller
            
           }
           if(request()->file('boletin')){
-            $path=$request->file('boletin')->store('imagens','public');
-            //dd( $path);
-            $imagem['boletin'] = Storage::disk('public')->url($path, "imagens");
+            $path = $request->file('boletin')->store('imagens','public');
         }
+        if(request()->file('permissao_medica')){
+          $path1 = $request->file('permissao_medica')->store('imagens','public');
+          $RCU->Permissao_medica =  $path1;
+      }
         $RCU->genero = $data['genero'];
         $RCU->G_sangueneo = $data['sanguineo'];
         $RCU->alergico = $data['Alergico'];
-        $RCU->boletin_vacina = $imagem['boletin'];
+        $RCU->boletin_vacina =  $path ;
         $RCU->user_id = $data['user_id'];
+     
         $RCU->update($data);
        return redirect()->route('Actualizar_RCU');
     }

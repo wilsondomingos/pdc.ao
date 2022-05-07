@@ -24,7 +24,7 @@ class CreateConsultasTable extends Migration
             $table->unsignedBigInteger('especialidade_id');
             $table->foreign('especialidade_id')->references('id')->on('especialidades')->onDelete('cascade')->onUpdate('cascade');
 
-            $table->integer('permissao_medica_id')->references('id')->on('permissao_medicas')->nullable();
+          
             $table->timestamps();
         });
     }

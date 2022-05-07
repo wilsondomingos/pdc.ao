@@ -89,6 +89,8 @@
     
       <th scope="col">Género</th>
       <th scope="col">Grupo Sanguineo</th>
+      <th scope="col">Boletin de Vacina</th>
+     
       <th scope="col">Alergico</th>
    
     </tr>
@@ -103,6 +105,8 @@
 
       <td>{{$med->genero}}</td>
       <td>{{$med->G_sangueneo}}</td>
+      <td><a type="button" class="btn btn-sm btn-outline-secondary" href="/download/{{$med->id}}">Download</a></td>
+  
       <td>{{$med->alergico}}</td>
    
       
@@ -119,7 +123,7 @@
 
 </div>
 
-      <select type="text" name="user_id" class="form-control" >
+      <select type="text" name="user_id" class="form-control" required >
         @guest
         @else
         <option value="">Pessoal Médico</option>
@@ -131,7 +135,7 @@
        @endguest
     </select>
 
-    <select type="text" name="especialidade_id" class="form-control" >
+    <select type="text" name="especialidade_id" class="form-control" required>
         @guest
         @else
         <option value="">Especialidade Médica</option>
@@ -141,9 +145,10 @@
        @endguest
     </select>
     
-    <input type="date" name="data_macacao" id="" placeholder="Data de Marcação">
-
-
+    <input type="date" name="data_macacao" id="" placeholder="Data de Marcação" required>
+    @if(isset($med->Permissao_medica))
+    <input type="hidden" name="Permissao_medica" value="{{$med->Permissao_medica}}">
+@endif
     <div class="row">
     <div class="col">
      

@@ -28,10 +28,30 @@ class Controller_consulta extends Controller
             flash('Os teus dados não têm registo clinico')->error();
             return redirect()->route('marcarconsulta');
         }
+     
         if($data['especialidade_id']==4){
-            flash('Você não tem permissão medica para marcar esse exame,vai ao menu permissão medica')->error();
+            //dd($data);
+            if(!isset($data['Permissao_medica'])){
+            //if( $data['Permissao_medica']==null)
+            //dd($data);
+            flash('Você não tem permissão medica para marcar esse exame,vai ao menu RCU ')->error();
             return redirect()->route('marcarconsulta');
+        }else{
+
+            Consulta::create([
+                'registro_clinico__utente_id' => $data['registro_clinico__utente_id'],
+                'especialidade_id' => $data['especialidade_id'],
+                'data_marcacao' => $data['data_macacao'],
+
+                
+                  
+            ]);
+            flash('Marcação feita, aguarde o aprovação do medico')->success();
+            return redirect()->route('marcarconsulta');
+
         }
+        }
+    
             Consulta::create([
                 'registro_clinico__utente_id' => $data['registro_clinico__utente_id'],
                 'especialidade_id' => $data['especialidade_id'],
